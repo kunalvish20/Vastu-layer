@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VASTU LAYER — Sacred Crystal Bundle</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --flame: #E84C1E;
+    --ember: #F97316;
+    --solar: #FBBF24;
+    --gold: #F59E0B;
+    --cream: #FFFBF5;
+    --parchment: #FEF3E2;
+    --warm-white: #FFFDF9;
+    --saffron: #FF6B1A;
+    --deep-flame: #C2410C;
+    --text: #5C2D0A;
+    --text-light: #92400E;
+    --text-muted: #B45309;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--flame);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, background 0.2s, width 0.2s, height 0.2s;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--ember);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.2s, height 0.2s, border-color 0.2s;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(255,251,245,0.95), transparent);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; letter-spacing: 0.25em;
+    color: var(--flame); text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-light);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--flame); }
+  .nav-cart {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--ember);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--flame);
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+  }
+  .nav-cart:hover { background: var(--flame); color: var(--warm-white); }
+  .cart-badge {
+    position: absolute; top: -4px; right: -4px;
+    width: 16px; height: 16px; background: var(--solar);
+    border-radius: 50%; font-size: 0.6rem; font-weight: 600;
+    color: var(--text); display: flex; align-items: center; justify-content: center;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 70% 50%, rgba(251,191,36,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 60% at 20% 80%, rgba(232,76,30,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Floating particles */
+  .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--solar);
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-20vh) scale(0.5); opacity: 0; }
+  }
+
+  .hero-image-side {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 40px;
+  }
+
+  .image-wrapper {
+    position: relative;
+    width: 420px; height: 520px;
+  }
+
+  /* Decorative rings */
+  .ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid;
+    animation: rotateSlow linear infinite;
+    top: 50%; left: 50%;
+    transform-origin: center;
+  }
+  .ring-1 {
+    width: 460px; height: 460px;
+    margin-left: -230px; margin-top: -230px;
+    border-color: rgba(249,115,22,0.2);
+    animation-duration: 20s;
+  }
+  .ring-2 {
+    width: 380px; height: 380px;
+    margin-left: -190px; margin-top: -190px;
+    border-color: rgba(251,191,36,0.25);
+    animation-duration: 14s;
+    animation-direction: reverse;
+  }
+  .ring-3 {
+    width: 300px; height: 300px;
+    margin-left: -150px; margin-top: -150px;
+    border-color: rgba(232,76,30,0.15);
+    animation-duration: 10s;
+  }
+  @keyframes rotateSlow {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+
+  .main-product-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 220px 220px 24px 24px;
+    position: relative; z-index: 2;
+    box-shadow: 0 40px 80px rgba(232,76,30,0.2), 0 0 0 1px rgba(249,115,22,0.1);
+  }
+
+  /* Placeholder product image using gradient art */
+  .product-art {
+    width: 100%; height: 100%;
+    border-radius: 220px 220px 24px 24px;
+    position: relative; z-index: 2;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(232,76,30,0.25), 0 0 0 1px rgba(249,115,22,0.15);
+    background: linear-gradient(160deg, #FEF3E2 0%, #FED7AA 30%, #FDBA74 60%, #F97316 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .product-art-inner {
+    text-align: center;
+    position: relative; z-index: 3;
+  }
+  .product-art::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 40% 30%, rgba(255,255,255,0.4) 0%, transparent 60%),
+                radial-gradient(circle at 70% 70%, rgba(232,76,30,0.3) 0%, transparent 50%);
+  }
+  .crystal-icon {
+    font-size: 6rem; line-height: 1;
+    filter: drop-shadow(0 8px 24px rgba(232,76,30,0.4));
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 8px 24px rgba(232,76,30,0.4)); }
+    50% { transform: scale(1.05) translateY(-8px); filter: drop-shadow(0 20px 40px rgba(232,76,30,0.6)); }
+  }
+  .crystal-sub { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 300; letter-spacing: 0.2em; color: var(--deep-flame); margin-top: 12px; text-transform: uppercase; }
+
+  /* Floating badges */
+  .badge-float {
+    position: absolute; z-index: 10;
+    background: var(--warm-white);
+    border: 1px solid rgba(249,115,22,0.2);
+    border-radius: 16px;
+    padding: 12px 18px;
+    box-shadow: 0 8px 32px rgba(232,76,30,0.12);
+    animation: floatBadge 4s ease-in-out infinite;
+  }
+  .badge-float-1 { top: 10%; right: -20px; animation-delay: 0s; }
+  .badge-float-2 { bottom: 20%; left: -20px; animation-delay: 1.5s; }
+  @keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .badge-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .badge-value { font-size: 0.95rem; font-weight: 600; color: var(--flame); margin-top: 2px; }
+
+  /* Thumbnail strip */
+  .thumb-strip {
+    position: absolute; bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 10px; z-index: 10;
+  }
+  .thumb {
+    width: 52px; height: 64px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    background: linear-gradient(135deg, #FED7AA, #F97316);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .thumb.active { border-color: var(--flame); transform: scale(1.05); }
+  .thumb:hover { border-color: var(--ember); }
+
+  /* HERO CONTENT */
+  .hero-content {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 60px 20px;
+    position: relative;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ember); font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .eyebrow-dot {
+    width: 20px; height: 1px; background: var(--ember);
+  }
+
+  .product-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .product-title em { font-style: italic; color: var(--flame); }
+
+  .product-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 300; font-style: italic;
+    color: var(--text-muted); margin-bottom: 28px;
+  }
+
+  .rating-row {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+  }
+  .stars { color: var(--solar); font-size: 1rem; letter-spacing: 2px; }
+  .rating-text { font-size: 0.8rem; color: var(--text-light); }
+  .review-count { color: var(--ember); font-weight: 500; }
+
+  .price-block { margin-bottom: 32px; }
+  .price-current {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 600; color: var(--flame);
+    line-height: 1;
+  }
+  .price-original {
+    font-size: 1.1rem; color: var(--text-muted);
+    text-decoration: line-through; margin-left: 12px;
+  }
+  .price-save {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--solar), var(--ember));
+    color: var(--warm-white); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px;
+    margin-left: 12px; vertical-align: middle;
+  }
+  .price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+
+  /* Variant selector */
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 12px; font-weight: 500;
+  }
+  .variants { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+  .variant {
+    padding: 10px 20px;
+    border: 1.5px solid rgba(249,115,22,0.3);
+    border-radius: 8px; cursor: pointer;
+    font-size: 0.82rem; font-weight: 400;
+    color: var(--text-light); background: transparent;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .variant:hover { border-color: var(--ember); color: var(--ember); }
+  .variant.active {
+    border-color: var(--flame); color: var(--flame);
+    background: rgba(232,76,30,0.06);
+  }
+
+  /* Quantity + CTA */
+  .action-row {
+    display: flex; gap: 14px; align-items: stretch;
+    margin-bottom: 20px;
+  }
+  .qty-control {
+    display: flex; align-items: center;
+    border: 1.5px solid rgba(249,115,22,0.3);
+    border-radius: 10px; overflow: hidden;
+    background: var(--warm-white);
+  }
+  .qty-btn {
+    width: 44px; height: 52px;
+    background: none; border: none; cursor: pointer;
+    font-size: 1.2rem; color: var(--ember);
+    transition: background 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .qty-btn:hover { background: rgba(249,115,22,0.08); }
+  .qty-num {
+    width: 44px; text-align: center;
+    font-size: 1rem; font-weight: 500; color: var(--text);
+  }
+
+  .btn-cart {
+    flex: 1;
+    padding: 0 32px; height: 52px;
+    background: linear-gradient(135deg, var(--flame) 0%, var(--saffron) 100%);
+    color: var(--warm-white); border: none; border-radius: 10px;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(232,76,30,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    position: relative; overflow: hidden;
+  }
+  .btn-cart::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--saffron), var(--deep-flame));
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .btn-cart:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(232,76,30,0.45); }
+  .btn-cart:hover::before { opacity: 1; }
+  .btn-cart span { position: relative; z-index: 1; }
+
+  .btn-buy {
+    width: 100%; height: 52px;
+    background: transparent;
+    color: var(--flame); border: 1.5px solid var(--flame);
+    border-radius: 10px;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 24px;
+  }
+  .btn-buy:hover { background: rgba(232,76,30,0.06); }
+
+  /* Trust signals */
+  .trust-row {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    padding: 20px; background: rgba(251,191,36,0.08);
+    border-radius: 12px; border: 1px solid rgba(251,191,36,0.2);
+    margin-bottom: 24px;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    flex: 1; min-width: 140px;
+  }
+  .trust-icon { font-size: 1.3rem; }
+  .trust-text { font-size: 0.75rem; color: var(--text-light); line-height: 1.4; }
+  .trust-text strong { display: block; color: var(--text); font-weight: 500; font-size: 0.8rem; }
+
+  /* Benefits strip */
+  .benefits-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.72rem; font-weight: 400; letter-spacing: 0.05em;
+    background: rgba(249,115,22,0.08);
+    border: 1px solid rgba(249,115,22,0.2);
+    color: var(--ember);
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    display: flex; align-items: center; gap: 20px;
+    padding: 60px 60px 40px;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, rgba(249,115,22,0.25), transparent); }
+  .divider-symbol { font-size: 1.4rem; color: var(--solar); }
+
+  /* ABOUT SECTION */
+  .about-section {
+    padding: 40px 60px 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; line-height: 1.2;
+    color: var(--text); margin-bottom: 24px;
+  }
+  .about-text h2 em { font-style: italic; color: var(--flame); }
+  .about-text p {
+    font-size: 0.92rem; line-height: 1.8; color: var(--text-light);
+    margin-bottom: 16px;
+  }
+
+  .chakra-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .chakra-card {
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(249,115,22,0.15);
+    background: linear-gradient(135deg, rgba(255,251,245,0.8), rgba(254,243,226,0.5));
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .chakra-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(232,76,30,0.1);
+  }
+  .chakra-emoji { font-size: 1.8rem; margin-bottom: 10px; }
+  .chakra-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; color: var(--text); margin-bottom: 6px; }
+  .chakra-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* HOW TO USE */
+  .ritual-section { padding: 40px 60px 80px; }
+  .ritual-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300;
+    text-align: center; margin-bottom: 16px;
+    color: var(--text);
+  }
+  .ritual-section h2 em { color: var(--flame); font-style: italic; }
+  .ritual-subtitle {
+    text-align: center; color: var(--text-muted);
+    font-size: 0.9rem; margin-bottom: 56px;
+  }
+  .ritual-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .step {
+    text-align: center;
+    padding: 32px 20px;
+    border-radius: 20px;
+    position: relative;
+    background: linear-gradient(160deg, var(--parchment), var(--warm-white));
+    border: 1px solid rgba(249,115,22,0.12);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .step:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(232,76,30,0.12);
+  }
+  .step-num {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--ember), var(--flame));
+    border-radius: 50%; color: var(--warm-white);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 20px rgba(232,76,30,0.3);
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 16px; }
+  .step h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 400;
+    color: var(--text); margin-bottom: 10px;
+  }
+  .step p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* INGREDIENTS / CRYSTALS */
+  .crystals-section { padding: 40px 60px 80px; background: linear-gradient(to bottom, transparent, rgba(254,243,226,0.5), transparent); }
+  .crystals-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300;
+    margin-bottom: 48px; color: var(--text);
+  }
+  .crystals-section h2 em { color: var(--flame); font-style: italic; }
+  .crystals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .crystal-item {
+    display: flex; gap: 16px; padding: 20px;
+    border-radius: 14px;
+    background: var(--warm-white);
+    border: 1px solid rgba(249,115,22,0.12);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .crystal-item:hover {
+    border-color: rgba(232,76,30,0.3);
+    box-shadow: 0 8px 24px rgba(232,76,30,0.08);
+  }
+  .crystal-gem { font-size: 2.2rem; flex-shrink: 0; }
+  .crystal-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 400;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .crystal-info p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { padding: 40px 60px 80px; }
+  .testimonials-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300;
+    text-align: center; margin-bottom: 48px; color: var(--text);
+  }
+  .testimonials-section h2 em { color: var(--flame); font-style: italic; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testimonial {
+    padding: 32px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--parchment), var(--warm-white));
+    border: 1px solid rgba(249,115,22,0.12);
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .testimonial:hover { transform: translateY(-4px); }
+  .testimonial::before {
+    content: '"';
+    position: absolute; top: 16px; left: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; color: rgba(249,115,22,0.15);
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic;
+    color: var(--text-light); line-height: 1.7;
+    margin-bottom: 20px; padding-top: 20px;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--solar), var(--ember));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--warm-white); font-weight: 600;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .author-info strong { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text); }
+  .author-info span { font-size: 0.72rem; color: var(--text-muted); }
+  .test-stars { color: var(--solar); font-size: 0.75rem; margin-bottom: 4px; }
+
+  /* STICKY BUY BAR */
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    z-index: 200;
+    padding: 16px 60px;
+    background: rgba(255,253,249,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(249,115,22,0.15);
+    display: flex; align-items: center; justify-content: space-between;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    box-shadow: 0 -8px 32px rgba(232,76,30,0.08);
+  }
+  .sticky-bar.visible { transform: translateY(0); }
+  .sticky-product { display: flex; align-items: center; gap: 16px; }
+  .sticky-thumb {
+    width: 52px; height: 52px; border-radius: 10px;
+    background: linear-gradient(135deg, #FED7AA, #F97316);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .sticky-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; color: var(--text); }
+  .sticky-price { font-size: 0.85rem; color: var(--flame); font-weight: 500; }
+  .sticky-actions { display: flex; gap: 12px; align-items: center; }
+  .sticky-price-big { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--flame); font-weight: 600; }
+  .sticky-btn {
+    padding: 14px 36px;
+    background: linear-gradient(135deg, var(--flame), var(--saffron));
+    color: var(--warm-white); border: none; border-radius: 10px;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 6px 20px rgba(232,76,30,0.3);
+    transition: transform 0.2s;
+  }
+  .sticky-btn:hover { transform: translateY(-2px); }
+
+  /* FAQ */
+  .faq-section { padding: 40px 60px 80px; }
+  .faq-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300;
+    margin-bottom: 40px; color: var(--text);
+  }
+  .faq-section h2 em { color: var(--flame); font-style: italic; }
+  .faq-list { display: flex; flex-direction: column; gap: 4px; max-width: 720px; }
+  .faq-item { border-bottom: 1px solid rgba(249,115,22,0.15); overflow: hidden; }
+  .faq-question {
+    width: 100%; background: none; border: none; cursor: pointer;
+    padding: 20px 0;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem; font-weight: 400; color: var(--text);
+    text-align: left;
+    transition: color 0.2s;
+  }
+  .faq-question:hover { color: var(--flame); }
+  .faq-icon {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(249,115,22,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--ember);
+    transition: transform 0.3s, background 0.2s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--ember); color: var(--warm-white); border-color: var(--ember); }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.16,1,0.3,1), padding 0.3s;
+    font-size: 0.85rem; color: var(--text-muted); line-height: 1.8;
+    padding: 0;
+  }
+  .faq-item.open .faq-answer { max-height: 200px; padding-bottom: 20px; }
+
+  /* FOOTER CTA */
+  .footer-cta {
+    padding: 80px 60px;
+    text-align: center;
+    background: linear-gradient(160deg, rgba(254,243,226,0.8) 0%, rgba(255,251,245,0.5) 100%);
+    border-top: 1px solid rgba(249,115,22,0.1);
+  }
+  .footer-cta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--text);
+    margin-bottom: 16px; line-height: 1.2;
+  }
+  .footer-cta h2 em { color: var(--flame); font-style: italic; }
+  .footer-cta p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 40px; }
+  .cta-big {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 20px 52px;
+    background: linear-gradient(135deg, var(--flame), var(--saffron));
+    color: var(--warm-white); border: none; border-radius: 60px;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; cursor: pointer;
+    box-shadow: 0 12px 40px rgba(232,76,30,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cta-big:hover { transform: translateY(-3px); box-shadow: 0 20px 56px rgba(232,76,30,0.45); }
+  .footer-trust { display: flex; justify-content: center; gap: 40px; margin-top: 40px; }
+  .ft-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-muted); }
+  .ft-icon { font-size: 1.1rem; }
+
+  /* CART TOAST */
+  .toast {
+    position: fixed; top: 100px; right: 30px; z-index: 500;
+    background: var(--warm-white);
+    border: 1px solid rgba(249,115,22,0.2);
+    border-radius: 16px; padding: 16px 24px;
+    box-shadow: 0 12px 40px rgba(232,76,30,0.15);
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    display: flex; align-items: center; gap: 14px;
+    min-width: 280px;
+  }
+  .toast.show { transform: translateX(0); }
+  .toast-icon { font-size: 1.6rem; }
+  .toast-msg strong { display: block; font-size: 0.88rem; font-weight: 500; color: var(--text); }
+  .toast-msg span { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* COUNTDOWN */
+  .urgency-bar {
+    background: linear-gradient(135deg, var(--flame), var(--ember));
+    color: var(--warm-white);
+    text-align: center; padding: 10px;
+    font-size: 0.78rem; letter-spacing: 0.06em;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  }
+  .urgency-bar strong { font-weight: 600; }
+  #countdown { font-weight: 700; letter-spacing: 0.1em; }
+
+  /* Adjust for nav offset */
+  nav { top: 36px; }
+  .hero { padding-top: 116px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-image-side { padding: 40px 20px 20px; }
+    .hero-content { padding: 20px 24px 60px; }
+    .image-wrapper { width: 300px; height: 380px; }
+    .ring-1 { width: 340px; height: 340px; margin-left: -170px; margin-top: -170px; }
+    .ring-2 { width: 270px; height: 270px; margin-left: -135px; margin-top: -135px; }
+    .ring-3 { width: 210px; height: 210px; margin-left: -105px; margin-top: -105px; }
+    .about-section { grid-template-columns: 1fr; gap: 40px; padding: 20px 24px 60px; }
+    .ritual-steps { grid-template-columns: 1fr 1fr; }
+    .crystals-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .section-divider, .crystals-section, .ritual-section, .testimonials-section, .faq-section, .footer-cta { padding-left: 24px; padding-right: 24px; }
+    .sticky-bar { padding: 12px 24px; }
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .chakra-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  🔥 Sacred Sale ends in <span id="countdown">00:00:00</span> &nbsp;·&nbsp; <strong>Free Cleansing Guide</strong> with every order
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VASTU LAYER</div>
+  <div class="nav-links">
+    <a href="#">Collections</a>
+    <a href="#">Rituals</a>
+    <a href="#">About</a>
+    <a href="#">Journal</a>
+  </div>
+  <div class="nav-cart" id="cartBtn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    <div class="cart-badge" id="cartCount">0</div>
+  </div>
+</nav>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-image-side">
+    <div class="image-wrapper">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="product-art" id="mainProduct">
+        <div class="product-art-inner">
+          <div class="crystal-icon" id="productEmoji">🔮
+            <img src="https://supabase.aifiesta.ai/storage/v1/object/public/message_assets/fb826602-3345-4f9a-ba43-2d88501163a1/b1510416-ff8d-476e-8042-da891a5ad24c/thumbnail.webp" alt="">
+          </div>
+          <div class="crystal-sub">Sacred Bundle
+            
+          </div>
+        </div>
+      </div>
+      <div class="badge-float badge-float-1">
+        <div class="badge-label">Handpicked</div>
+        <div class="badge-value">✦ Certified</div>
+      </div>
+      <div class="badge-float badge-float-2">
+        <div class="badge-label">Customer Love</div>
+        <div class="badge-value">★ 4.9 / 5</div>
+      </div>
+    </div>
+    <div class="thumb-strip">
+      <div class="thumb active" data-emoji="🔮" onclick="changeProduct('🔮', this)">🔮</div>
+      <div class="thumb" data-emoji="💎" onclick="changeProduct('💎', this)">💎</div>
+      <div class="thumb" data-emoji="🌕" onclick="changeProduct('🌕', this)">🌕</div>
+      <div class="thumb" data-emoji="🕯️" onclick="changeProduct('🕯️', this)">🕯️</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> Sacred Ritual Collection</div>
+    <!-- <h1 class="product-title">Ramji <em>Lumi Lamp</em><br> </h1> -->
+    <h1 class="product-title"><em>Ramji Lumi Lamp</em><br> </h1>
+    <p class="product-subtitle">Illuminate your path. Awaken your spirit.</p>
+
+    <div class="rating-row">
+      <div class="stars">★★★★★</div>
+      <div class="rating-text"><span class="review-count">1,284 reviews</span> &nbsp;·&nbsp; 97% recommend</div>
+    </div>
+
+    <div class="price-block">
+      <div class="price-row">
+        <span class="price-current">₹1,899</span>
+        <span class="price-original">₹3,200</span>
+        <span class="price-save">Save 41%</span>
+      </div>
+    </div>
+
+    <div class="section-label">Choose Your Bundle</div>
+    <div class="variants">
+      <button class="variant active" onclick="selectVariant(this, '₹1,899')">Starter (2 Lamps)</button>
+      <button class="variant" onclick="selectVariant(this, '₹2,999')">Sacred (1Lamps + 1 Flip Calendar)</button>
+      <button class="variant" onclick="selectVariant(this, '₹4,499')">Divine (Lamps + 1 Flip Calendar)</button>
+    </div>
+
+    <div class="action-row">
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <div class="qty-num" id="qtyNum">1</div>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <button class="btn-cart" onclick="addToCart()">
+        <span>✦ ADD TO CART</span>
+      </button>
+    </div>
+    <button class="btn-buy" onclick="buyNow()">— Buy Now, Pay Later Available —</button>
+
+    <div class="trust-row">
+      <div class="trust-item">
+        <div class="trust-icon">🌿</div>
+        <div class="trust-text"><strong>100% Natural</strong>Ethically sourced crystals</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">📦</div>
+        <div class="trust-text"><strong>Free Shipping</strong>On orders above ₹999</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">✨</div>
+        <div class="trust-text"><strong>Moon Charged</strong>Cleansed & blessed</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🔄</div>
+        <div class="trust-text"><strong>30-Day Returns</strong>No questions asked</div>
+      </div>
+    </div>
+
+    <div class="benefits-pills">
+      <span class="pill">✦ Manifestation</span>
+      <span class="pill">☽ Meditation</span>
+      <span class="pill">◈ Chakra Healing</span>
+      <span class="pill">🌟 Protection</span>
+      <span class="pill">⚡ Energy Cleanse</span>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <div class="divider-line"></div>
+  <div class="divider-symbol">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="about-text">
+    <h2>The <em>Ancient Wisdom</em><br>Within Each Stone</h2>
+    <p>For thousands of years, sacred crystals have been used by healers, yogis, and spiritual seekers to amplify intentions, restore energetic balance, and deepen the connection between mind, body, and spirit.</p>
+    <p>Our Agni Crystal Bundles are thoughtfully curated to support your unique journey — whether you're just beginning your spiritual practice or deepening an existing one. Each stone is hand-selected, moon-charged under the full moon, and lovingly packaged with care.</p>
+    <p>Feel the shift. Live the transformation.</p>
+  </div>
+  <div class="chakra-grid">
+    <div class="chakra-card">
+      <div class="chakra-emoji">🔴</div>
+      <div class="chakra-name">Root Chakra</div>
+      <div class="chakra-desc">Grounding, stability, and security in life's foundation.</div>
+    </div>
+    <div class="chakra-card">
+      <div class="chakra-emoji">🟠</div>
+      <div class="chakra-name">Sacral Chakra</div>
+      <div class="chakra-desc">Creativity, passion, and the flow of life energy.</div>
+    </div>
+    <div class="chakra-card">
+      <div class="chakra-emoji">🟡</div>
+      <div class="chakra-name">Solar Plexus</div>
+      <div class="chakra-desc">Personal power, confidence, and inner fire.</div>
+    </div>
+    <div class="chakra-card">
+      <div class="chakra-emoji">💚</div>
+      <div class="chakra-name">Heart Chakra</div>
+      <div class="chakra-desc">Love, compassion, and emotional healing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL STEPS -->
+<section class="ritual-section">
+  <h2>Your Daily <em>Sacred Ritual</em></h2>
+  <p class="ritual-subtitle">Four simple steps to awaken your energy and set powerful intentions</p>
+  <div class="ritual-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-icon">🧹</div>
+      <h3>Cleanse</h3>
+      <p>Pass your crystal through sage smoke or leave it under moonlight overnight to clear old energies.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-icon">🙏</div>
+      <h3>Set Intention</h3>
+      <p>Hold the crystal in both hands, close your eyes, and clearly state your deepest intention aloud.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-icon">🧘</div>
+      <h3>Meditate</h3>
+      <p>Sit quietly for 10 minutes with your crystal, allowing its energy to align with your vibration.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-icon">✨</div>
+      <h3>Carry & Trust</h3>
+      <p>Keep your crystal close — in your pocket, on your desk, or at your altar — and trust the process.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CRYSTALS INCLUDED -->
+<section class="crystals-section">
+  <h2>What's <em>Inside</em> Your Bundle</h2>
+  <div class="crystals-grid">
+    <div class="crystal-item">
+      <div class="crystal-gem">🔮</div>
+      <div class="crystal-info">
+        <h4>Amethyst</h4>
+        <p>The stone of spiritual protection and intuition. Enhances meditation and psychic awareness.</p>
+      </div>
+    </div>
+    <div class="crystal-item">
+      <div class="crystal-gem">🟡</div>
+      <div class="crystal-info">
+        <h4>Citrine</h4>
+        <p>The merchant's stone. Attracts abundance, joy, and positivity into your life.</p>
+      </div>
+    </div>
+    <div class="crystal-item">
+      <div class="crystal-gem">🌹</div>
+      <div class="crystal-info">
+        <h4>Rose Quartz</h4>
+        <p>The stone of unconditional love. Opens the heart to give and receive love freely.</p>
+      </div>
+    </div>
+    <div class="crystal-item">
+      <div class="crystal-gem">⚡</div>
+      <div class="crystal-info">
+        <h4>Clear Quartz</h4>
+        <p>The master healer. Amplifies the energy of all surrounding crystals and intentions.</p>
+      </div>
+    </div>
+    <div class="crystal-item">
+      <div class="crystal-gem">🌑</div>
+      <div class="crystal-info">
+        <h4>Black Tourmaline</h4>
+        <p>Powerful protection stone. Creates an energetic shield against negativity.</p>
+      </div>
+    </div>
+    <div class="crystal-item">
+      <div class="crystal-gem">🔵</div>
+      <div class="crystal-info">
+        <h4>Lapis Lazuli</h4>
+        <p>Stone of truth and wisdom. Activates the third eye and enhances inner vision.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <h2>Stories of <em>Transformation</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="test-stars">★★★★★</div>
+      <div class="testimonial-text">Since I started working with the Agni bundle, I feel a profound shift in my energy. My meditations are deeper, my mornings are clearer, and I genuinely feel protected.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">P</div>
+        <div class="author-info">
+          <strong>Priya S.</strong>
+          <span>Mumbai · Yoga Instructor</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="test-stars">★★★★★</div>
+      <div class="testimonial-text">I was skeptical at first but these crystals changed something in me. The citrine especially — I manifested a new job within three weeks of carrying it. Absolutely magical.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div class="author-info">
+          <strong>Rohit M.</strong>
+          <span>Pune · Entrepreneur</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="test-stars">★★★★★</div>
+      <div class="testimonial-text">The packaging was so beautiful I cried a little. You can feel the love and care that went into each stone. My altar has never felt more sacred. Will buy again and again.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div class="author-info">
+          <strong>Ananya K.</strong>
+          <span>Delhi · Artist</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <h2>Questions & <em>Clarity</em></h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Are these crystals genuine and natural?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Yes, every crystal in our bundles is 100% genuine and naturally sourced. We work directly with ethical miners and suppliers, and each stone is verified for authenticity before it reaches you.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I know which bundle is right for me?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Trust your intuition! The Starter Bundle is perfect for beginners. The Sacred Bundle covers all seven chakras. The Divine Bundle is our most comprehensive offering, ideal for serious practitioners or beautiful gifts.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What does "moon charged" mean?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Before shipping, all our crystals are placed outdoors under the light of the full moon. This ancient practice is believed to clear residual energies and charge the stones with the moon's cleansing, amplifying power.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How long does shipping take?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Orders are lovingly packed and dispatched within 1-2 business days. Standard delivery takes 3-5 business days across India. Express shipping is available at checkout for delivery within 1-2 days.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can I use crystals if I'm new to spirituality?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Absolutely! Our bundles come with a detailed guide on how to use, cleanse, and connect with each crystal. There's no experience needed — just an open heart and a willingness to explore.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2>Begin Your <em>Awakening</em><br>Journey Today</h2>
+  <p>Join over 50,000 souls who have transformed their lives through the power of sacred crystals</p>
+  <button class="cta-big" onclick="addToCart()">
+    <span>✦</span> Claim Your Bundle Now
+  </button>
+  <div class="footer-trust">
+    <div class="ft-item"><span class="ft-icon">🔐</span> Secure Payment</div>
+    <div class="ft-item"><span class="ft-icon">📦</span> Free Shipping</div>
+    <div class="ft-item"><span class="ft-icon">🔄</span> 30-Day Returns</div>
+    <div class="ft-item"><span class="ft-icon">🌿</span> Ethically Sourced</div>
+  </div>
+</section>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-product">
+    <div class="sticky-thumb">🔮</div>
+    <div>
+      <div class="sticky-name">Agni Crystal Bundle</div>
+      <div class="sticky-price" id="stickyVariantName">Starter · 3 Crystals</div>
+    </div>
+  </div>
+  <div class="sticky-actions">
+    <div class="sticky-price-big" id="stickyPriceDisplay">₹1,899</div>
+    <button class="sticky-btn" onclick="addToCart()">Add to Bag →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon">🛍️</div>
+  <div class="toast-msg">
+    <strong>Added to bag!</strong>
+    <span>Your crystals await you ✨</span>
+  </div>
+</div>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px';
+  });
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.1;
+    ringY += (mouseY - ringY) * 0.1;
+    ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('button, a, .thumb, .faq-question, .variant, .nav-cart').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '52px'; ring.style.height = '52px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // PARTICLES
+  const pContainer = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+    p.style.background = ['#FBBF24','#F97316','#E84C1E','#FCD34D'][Math.floor(Math.random()*4)];
+    pContainer.appendChild(p);
+  }
+
+  // COUNTDOWN
+  function updateCountdown() {
+    const now = new Date();
+    const end = new Date(now); end.setHours(23,59,59,0);
+    const diff = end - now;
+    const h = String(Math.floor(diff / 3600000)).padStart(2,'0');
+    const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+    document.getElementById('countdown').textContent = `${h}:${m}:${s}`;
+  }
+  updateCountdown(); setInterval(updateCountdown, 1000);
+
+  // QTY
+  let qty = 1;
+  function changeQty(d) {
+    qty = Math.max(1, qty + d);
+    document.getElementById('qtyNum').textContent = qty;
+  }
+
+  // VARIANT
+  let currentPrice = '₹1,899';
+  let currentVariantName = 'Starter · 3 Crystals';
+  function selectVariant(el, price) {
+    document.querySelectorAll('.variant').forEach(v => v.classList.remove('active'));
+    el.classList.add('active');
+    currentPrice = price;
+    const priceEl = document.querySelector('.price-current');
+    priceEl.textContent = price;
+    document.getElementById('stickyPriceDisplay').textContent = price;
+    const names = { '₹1,899': 'Starter · 3 Crystals', '₹2,999': 'Sacred · 6 Crystals', '₹4,499': 'Divine · 12 Crystals' };
+    currentVariantName = names[price] || el.textContent;
+    document.getElementById('stickyVariantName').textContent = currentVariantName;
+  }
+
+  // PRODUCT THUMB
+  function changeProduct(emoji, el) {
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const pe = document.getElementById('productEmoji');
+    pe.style.transform = 'scale(0.8)';
+    pe.style.opacity = '0';
+    setTimeout(() => {
+      pe.textContent = emoji;
+      pe.style.transform = 'scale(1)';
+      pe.style.opacity = '1';
+    }, 200);
+    pe.style.transition = 'transform 0.2s, opacity 0.2s';
+  }
+
+  // CART
+  let cartItems = 0;
+  function addToCart() {
+    cartItems += qty;
+    document.getElementById('cartCount').textContent = cartItems;
+    showToast();
+  }
+  function buyNow() { addToCart(); }
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // STICKY BAR
+  const stickyBar = document.getElementById('stickyBar');
+  const hero = document.querySelector('.hero');
+  const observer = new IntersectionObserver(entries => {
+    stickyBar.classList.toggle('visible', !entries[0].isIntersecting);
+  }, { threshold: 0.1 });
+  observer.observe(hero);
+
+  // FAQ
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // SCROLL REVEAL
+  const revealEls = document.querySelectorAll('.step, .crystal-item, .testimonial, .chakra-card');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, i * 80);
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    revealObserver.observe(el);
+  });
+</script>
+</body>
+</html>
